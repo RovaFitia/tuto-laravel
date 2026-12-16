@@ -1,16 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Document</title>
-</head>
-<body>
+<x-layout title="Contact us | page">
     <h1>
         Contact us
     </h1>
-    <div>
-        <a href="/">Return back home</a>
-    </div>
-</body>
-</html>
+    <x-card class="max-w-400">
+        This is my new form card
+    </x-card>
+</x-layout>
