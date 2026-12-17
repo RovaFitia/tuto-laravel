@@ -3,9 +3,17 @@
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('ideas');
+    $ideas = session()->get('ideas', []);
+
+    return view('ideas', [
+        'ideas' => $ideas
+    ]);
 });
 
 Route::post('/ideas', function () {
-    dd("hello!!");
+    $idea = request('idea');
+
+    session()->push('ideas', $idea);
+
+    return redirect('/');
 });

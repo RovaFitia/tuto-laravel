@@ -10,4 +10,13 @@
             <button type="submit" class="px-6 py-3 active:scale-95 transition text-sm text-white rounded-lg bg-indigo-500"><p class="mb-0.5">Save</p></button>
         </div>
     </form>
+
+    <div class="mt-10 text-white">
+        <h2>Your ideas : </h2>
+        <ul class="list-disc mt-3 ms-6">
+            @foreach ($ideas as $idea)
+                <li>{{ $idea }}</li>
+            @endforeach
+        </ul>
+    </div>
 </x-layout>
