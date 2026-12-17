@@ -11,12 +11,12 @@
         </div>
     </form>
 
-    @if (count($ideas))
+    @if ($ideas->count())
         <div class="mt-10 text-white">
             <h2>Your ideas : </h2>
             <ul class="list-disc mt-3 ms-6">
                 @foreach ($ideas as $idea)
-                    <li>{{ $idea }}</li>
+                    <li>{{ $idea->description }}</li>
                 @endforeach
             </ul>
         </div>

@@ -1,9 +1,13 @@
 <?php
 
+// use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Models\Idea;
 
 Route::get('/', function () {
-    $ideas = session()->get('ideas', []);
+    // $ideas = session()->get('ideas', []);
+    // $ideas = DB::table('ideas')->get();
+    $ideas = Idea::all();
 
     return view('ideas', [
         'ideas' => $ideas
