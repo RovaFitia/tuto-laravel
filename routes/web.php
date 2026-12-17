@@ -9,5 +9,13 @@ Route::get("/", function () {
     ]);
 });
 
-Route::view("/about", "about");
+Route::get("/about", function () {
+    return view('about', [
+        'tasks' => [
+          'Go to the market',
+          'walk the dog',
+          'Watch a video tutorial'
+        ]
+    ]);
+});
 Route::view("/contact", "contact");
