@@ -1,5 +1,5 @@
 <x-layout>
     <h1>
-        Hello world
+        {{ $greeting }} <span style='color: red;'>{{ $person }}</span>
     </h1>
 </x-layout>
