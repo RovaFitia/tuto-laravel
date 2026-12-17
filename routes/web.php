@@ -17,3 +17,9 @@ Route::post('/ideas', function () {
 
     return redirect('/');
 });
+
+Route::get('/delete-ideas', function () {
+    session()->forget('ideas');
+
+    return redirect('/');
+});

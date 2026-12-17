@@ -11,12 +11,15 @@
         </div>
     </form>
 
-    <div class="mt-10 text-white">
-        <h2>Your ideas : </h2>
-        <ul class="list-disc mt-3 ms-6">
-            @foreach ($ideas as $idea)
-                <li>{{ $idea }}</li>
-            @endforeach
-        </ul>
-    </div>
+    @if (count($ideas))
+        <div class="mt-10 text-white">
+            <h2>Your ideas : </h2>
+            <ul class="list-disc mt-3 ms-6">
+                @foreach ($ideas as $idea)
+                    <li>{{ $idea }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
 </x-layout>
