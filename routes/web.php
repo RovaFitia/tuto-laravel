@@ -7,7 +7,13 @@ use App\Models\Idea;
 Route::get('/', function () {
     // $ideas = session()->get('ideas', []);
     // $ideas = DB::table('ideas')->get();
-    $ideas = Idea::all();
+    // $ideas = Idea::all();
+    // $ideas = Idea::where('state', 'pending')->get();
+    $ideas = Idea::query()
+        ->when(request('state'), function ($query, $state) {
+            $query->where('state', $state);
+        })
+        ->get();
 
     return view('ideas', [
         'ideas' => $ideas
@@ -15,9 +21,13 @@ Route::get('/', function () {
 });
 
 Route::post('/ideas', function () {
-    $idea = request('idea');
 
-    session()->push('ideas', $idea);
+    Idea::create([
+        'description' => request('idea'),
+        'state' => 'pending'
+    ]);
+
+    // session()->push('ideas', $idea);
 
     return redirect('/');
 });
