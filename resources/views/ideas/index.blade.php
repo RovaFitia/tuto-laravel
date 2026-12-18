@@ -16,7 +16,11 @@
             <h2>Your ideas : </h2>
             <ul class="list-disc mt-3 ms-6">
                 @foreach ($ideas as $idea)
-                    <li>{{ $idea->description }}</li>
+                    <li>
+                        <a href="/ideas/{{ $idea->id }}" class="hover:underline hover:text-indigo-400">
+                            {{ $idea->description }}
+                        </a>
+                    </li>
                 @endforeach
             </ul>
         </div>

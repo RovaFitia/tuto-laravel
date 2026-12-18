@@ -52,6 +52,7 @@ Route::patch('/ideas/{idea}', function (Idea $idea) {
     return redirect("/ideas/{$idea->id}");
 });
 
+// Store
 Route::post('/ideas', function () {
 
     Idea::create([
@@ -64,8 +65,10 @@ Route::post('/ideas', function () {
     return redirect('/ideas');
 });
 
-Route::get('/delete-ideas', function () {
-    // session()->forget('ideas');
-    Idea::truncate();
+// Destroy
+Route::delete('/ideas/{idea}', function (Idea $idea) {
+
+    $idea->delete();
+
     return redirect('/ideas');
 });
