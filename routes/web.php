@@ -1,16 +1,10 @@
 <?php
 
-// use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use App\Models\Idea;
 
-// Index
-
+// Filter
 Route::get('/ideas', function () {
-    // $ideas = session()->get('ideas', []);
-    // $ideas = DB::table('ideas')->get();
-    // $ideas = Idea::all();
-    // $ideas = Idea::where('state', 'pending')->get();
     $ideas = Idea::query()
         ->when(request('state'), function ($query, $state) {
             $query->where('state', $state);
@@ -22,15 +16,30 @@ Route::get('/ideas', function () {
     ]);
 });
 
+// index
+Route::get('/ideas', function () {
+    return view('ideas.index', [
+        'ideas' => Idea::all()
+    ]);
+});
+
+// Create
+Route::get('/ideas/create', function () {
+    return view('ideas.create');
+});
+
+// Store
+Route::post('/ideas', function () {
+    Idea::create([
+        'description' => request('description'),
+        'state' => 'pending'
+    ]);
+
+    return redirect('/ideas');
+});
+
 // Show
-// Route::get('/ideas/{id}', function ($id) {
 Route::get('/ideas/{idea}', function (Idea $idea) {
-    // $idea = Idea::findOrFail($id);
-
-    // if (is_null($idea)) {
-    //     abort(404);
-    // }
-
     return view('ideas.show', [
         'idea' => $idea
     ]);
@@ -52,22 +61,8 @@ Route::patch('/ideas/{idea}', function (Idea $idea) {
     return redirect("/ideas/{$idea->id}");
 });
 
-// Store
-Route::post('/ideas', function () {
-
-    Idea::create([
-        'description' => request('description'),
-        'state' => 'pending'
-    ]);
-
-    // session()->push('ideas', $idea);
-
-    return redirect('/ideas');
-});
-
 // Destroy
 Route::delete('/ideas/{idea}', function (Idea $idea) {
-
     $idea->delete();
 
     return redirect('/ideas');
