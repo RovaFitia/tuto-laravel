@@ -3,7 +3,13 @@
         @csrf
         <div class="flex flex-col gap-2.5">
             <label for="description" class="text-gray-50 text-md">Create new Idea</label>
-            <textarea id="description" name="description" rows="8" placeholder="Enter your idea" class="resize-none w-full p-3 bg-white/5 outline-none rounded-lg overflow-hidden border border-white/10 text-white"></textarea>
+            <textarea
+                id="description"
+                name="description"
+                rows="8"
+                placeholder="Enter your idea"
+                class="resize-none w-full bg-white/5 textarea @error('description') textarea-error @enderror"
+            ></textarea>
 
             <x-forms.error name="description" />
 
