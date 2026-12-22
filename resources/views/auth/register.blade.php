@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout title="Register | Page">
     <form action="/register" method="POST">
         @csrf
         <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs mx-auto border p-4">

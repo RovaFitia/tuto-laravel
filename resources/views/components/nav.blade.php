@@ -19,7 +19,16 @@
       <li><a href="/ideas/create">New Idea</a></li>
     </ul>
   </div>
-  <div class="navbar-end">
-    <a href="/register" class="btn btn-secondary">Register</a>
+  <div class="navbar-end flex items-center gap-3">
+    @auth
+        <form action="/logout" method="POST">
+            @csrf
+            @method('DELETE')
+            <button class="btn btn-ghost">Log Out</button>
+        </form>
+    @else
+        <a href="/register" class="btn btn-primary">Register</a>
+        <a href="/login" class="btn">Log In</a>
+    @endauth
   </div>
 </div>
