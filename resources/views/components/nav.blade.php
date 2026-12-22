@@ -20,6 +20,6 @@
     </ul>
   </div>
   <div class="navbar-end">
-    <a class="btn">Register</a>
+    <a href="/register" class="btn btn-secondary">Register</a>
   </div>
 </div>
