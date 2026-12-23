@@ -5,8 +5,8 @@ use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\IdeaController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/ideas', [IdeaController::class, 'filter']);
-Route::get('/ideas', [IdeaController::class, 'index']);
+Route::get('/ideas', [IdeaController::class, 'filter'])->middleware('auth');
+Route::get('/ideas', [IdeaController::class, 'index'])->middleware('auth');
 Route::get('/ideas/create', [IdeaController::class, 'create']);
 Route::post('/ideas', [IdeaController::class, 'store']);
 Route::get('/ideas/{idea}', [IdeaController::class, 'show']);
