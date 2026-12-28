@@ -11,8 +11,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/ideas', [IdeaController::class, 'index']);
     Route::get('/ideas/create', [IdeaController::class, 'create']);
     Route::post('/ideas', [IdeaController::class, 'store']);
-    Route::get('/ideas/{idea}', [IdeaController::class, 'show']);
-    Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit']);
+    Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->can('update', 'idea');
+    Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit'])->can('update', 'idea');
     Route::patch('/ideas/{idea}', [IdeaController::class, 'update']);
     Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy']);
 
@@ -25,10 +25,4 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/login', [SessionsController::class, 'create'])->name('login');
     Route::post('/login', [SessionsController::class, 'store']);
-});
-
-
-Route::get('/admin', function() {
-    Gate::authorize('view-admin');
-    return 'Private admin only area';
 });
