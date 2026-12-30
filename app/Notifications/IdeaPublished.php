@@ -8,7 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class IdeaPublished extends Notification
+class IdeaPublished extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -39,6 +39,7 @@ class IdeaPublished extends Notification
         return (new MailMessage)
             ->greeting('Hello')
             ->line('You published a new idea')
+            ->line($this->idea->description)
             ->action('Read it', $url)
             ->line('Thanks for using our app!');
     }
